@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian AI - Advanced Harassment Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="logo-inner">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-orbits">
+                        <div class="orbit orbit-1"></div>
+                        <div class="orbit orbit-2"></div>
+                        <div class="orbit orbit-3"></div>
+                    </div>
+                </div>
+                <span>Guardian AI</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Dashboard</a></li>
+                    <li><a href="#">WhatsApp Scan</a></li>
+                    <li><a href="#">Email Scan</a></li>
+                    <li><a href="#">Reports</a></li>
+                    <li><a href="#">Settings</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button class="btn-notification">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://www.shutterstock.com/image-vector/user-icon-trendy-flat-style-600nw-418179856.jpg" alt="User Avatar">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <h1>Harassment Detection Dashboard</h1>
+                <p>Monitor and detect abusive content across WhatsApp and email platforms</p>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>245</h3>
+                        <p>WhatsApp Chats Analyzed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>183</h3>
+                        <p>Emails Scanned</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>42</h3>
+                        <p>Potential Threats Detected</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>92%</h3>
+                        <p>Accuracy Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platform Selection -->
+            <div class="platform-selection">
+                <h2>Select Platform to Analyze</h2>
+                <div class="platform-cards">
+                    <div class="platform-card" id="whatsapp-card">
+                        <div class="platform-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3>WhatsApp Chat Analysis</h3>
+                        <p>Upload and analyze WhatsApp conversations for harassment patterns</p>
+                        <button class="btn-primary" onclick="openWhatsAppModal()">Analyze Chats</button>
+                    </div>
+                    <div class="platform-card" id="email-card">
+                        <div class="platform-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email Analysis</h3>
+                        <p>Scan email content for abusive language and harassment patterns</p>
+                        <button class="btn-primary" onclick="openEmailModal()">Analyze Emails</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Results -->
+            <div class="analysis-section">
+                <h2>Recent Analysis Results</h2>
+                <div class="results-container">
+                    <div class="chart-container">
+                        <canvas id="threatChart"></canvas>
+                    </div>
+                    <div class="threat-list">
+                        <h3>Recent Threats Detected</h3>
+                        <div class="threat-item">
+                            <div class="threat-info">
+                                <span class="threat-type">Verbal Harassment</span>
+                                <span class="threat-date">Today, 14:23</span>
+                            </div>
+                            <div class="threat-source">
+                                <i class="fab fa-whatsapp"></i>
+                                WhatsApp Chat
+                            </div>
+                            <div class="threat-severity high">High</div>
+                        </div>
+                        <div class="threat-item">
+                            <div class="threat-info">
+                                <span class="threat-type">Hate Speech</span>
+                                <span class="threat-date">Yesterday, 09:45</span>
+                            </div>
+                            <div class="threat-source">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </div>
+                            <div class="threat-severity medium">Medium</div>
+                        </div>
+                        <div class="threat-item">
+                            <div class="threat-info">
+                                <span class="threat-type">Cyberbullying</span>
+                                <span class="threat-date">Oct 25, 16:30</span>
+                            </div>
+                            <div class="threat-source">
+                                <i class="fab fa-whatsapp"></i>
+                                WhatsApp Group
+                            </div>
+                            <div class="threat-severity high">High</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CODE AURA Section -->
+    <section class="code-aura-section">
+        <div class="container">
+            <div class="code-aura-content">
+                <div class="code-aura-text">
+                    <!-- <h2>TEAM</h2> -->
+                    <div class="code-aura-title">
+                        <span class="code-aura-word">TEAM</span>
+                        <span class="code-aura-word">CODE</span>
+                        <span class="code-aura-word">AURA</span>
+                    </div>
+                    <p>GUARDIANS OF DIGNITY HARMONY</p>
+                </div>
+                <div class="code-aura-animation">
+                    <div class="aura-circle aura-1"></div>
+                    <div class="aura-circle aura-2"></div>
+                    <div class="aura-circle aura-3"></div>
+                    <div class="aura-core">
+                        <div class="core-inner"></div>
+                    </div>
+                    <div class="code-particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Analysis Modal -->
+    <div class="modal" id="whatsapp-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>WhatsApp Chat Analysis</h2>
+                <button class="close-modal" onclick="closeModal('whatsapp-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-section">
+                    <div class="upload-area" id="whatsapp-upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & Drop your WhatsApp chat export file here</p>
+                        <p class="upload-note">Supported formats: .txt, .zip</p>
+                        <button class="btn-secondary">Select File</button>
+                    </div>
+                </div>
+                <div class="analysis-options">
+                    <h3>Analysis Options</h3>
+                    <div class="options-grid">
+                        <label class="option-checkbox">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Detect explicit threats
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Identify hate speech
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Detect sexual harassment
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Identify bullying patterns
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Detect discriminatory language
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Identify passive-aggressive behavior
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" onclick="closeModal('whatsapp-modal')">Cancel</button>
+                <button class="btn-primary" onclick="analyzeWhatsApp()">Start Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Analysis Modal -->
+    <div class="modal" id="email-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Email Content Analysis</h2>
+                <button class="close-modal" onclick="closeModal('email-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="email-options">
+                    <div class="option-tabs">
+                        <button class="tab-btn active" onclick="openTab('upload-tab')">Upload Emails</button>
+                        <button class="tab-btn" onclick="openTab('connect-tab')">Connect Account</button>
+                    </div>
+                    <div id="upload-tab" class="tab-content active">
+                        <div class="upload-area" id="email-upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & Drop your email export files here</p>
+                            <p class="upload-note">Supported formats: .eml, .mbox, .pst</p>
+                            <button class="btn-secondary">Select Files</button>
+                        </div>
+                    </div>
+                    <div id="connect-tab" class="tab-content">
+                        <div class="connect-options">
+                            <h3>Connect Email Account</h3>
+                            <div class="provider-buttons">
+                                <button class="provider-btn">
+                                    <i class="fab fa-google"></i>
+                                    Gmail
+                                </button>
+                                <button class="provider-btn">
+                                    <i class="fab fa-microsoft"></i>
+                                    Outlook
+                                </button>
+                                <button class="provider-btn">
+                                    <i class="fab fa-yahoo"></i>
+                                    Yahoo Mail
+                                </button>
+                            </div>
+                            <p class="privacy-note">
+                                <i class="fas fa-shield-alt"></i>
+                                Your credentials are encrypted and never stored on our servers
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="analysis-options">
+                    <h3>Analysis Options</h3>
+                    <div class="options-grid">
+                        <label class="option-checkbox">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Detect explicit threats
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Identify hate speech
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Detect sexual harassment
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Identify bullying patterns
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Detect discriminatory language
+                        </label>
+                        <label class="option-checkbox">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Identify passive-aggressive behavior
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" onclick="closeModal('email-modal')">Cancel</button>
+                <button class="btn-primary" onclick="analyzeEmails()">Start Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Analyzing Content</h3>
+            <p>This may take a few moments...</p>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/detection.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>
